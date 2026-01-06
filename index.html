@@ -1,0 +1,2975 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTHM E-Court Booking System</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0A2647;
+            --primary-light: #144272;
+            --primary-dark: #05162b;
+            --secondary: #2C74B3;
+            --accent: #FFD523;
+            --text-dark: #111827;
+            --text-light: #F9FAFB;
+            --text-muted: #6B7280;
+            --bg-body: #F3F4F6;
+            --bg-white: #FFFFFF;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 0.5rem;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Utilities */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(10, 38, 71, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            min-height: 80vh;
+            padding-bottom: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Landing Page */
+        .hero {
+            background: linear-gradient(135deg, rgba(10, 38, 71, 0.4) 0%, rgba(0, 31, 63, 0.4) 100%), url('https://www.uthm.edu.my/templates/yootheme/cache/56/pintu-masuk-UTHMgreen-56fa2de2.webp');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Grid overlay removed for clarity */
+            background-image: none;
+            background-size: 20px 20px;
+            opacity: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+        }
+
+        .highlight {
+            color: var(--accent);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Auth */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60vh;
+        }
+
+        .auth-card {
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .form-group input.error {
+            border-color: var(--danger);
+            background: #fff8f8;
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .form-group input.error+.error-msg {
+            display: block;
+        }
+
+        /* Dashboard */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .user-profile {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: #e0eafc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 12px 15px;
+            cursor: pointer;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            transition: var(--transition);
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu li:hover,
+        .sidebar-menu li.active {
+            background: #f0f7ff;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .badge-count {
+            background: var(--danger);
+            color: white;
+            font-size: 0;
+            padding: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-left: auto;
+            display: inline-block;
+        }
+
+        .main-panel {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            min-height: 600px;
+        }
+
+        /* Court Selection & Search */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #f9fafb;
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-bottom: 2rem;
+            border: 1px solid #eee;
+        }
+
+        .search-bar i {
+            color: var(--text-muted);
+            margin-right: 10px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .court-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .court-card {
+            border: 2px solid #f0f0f0;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .court-card:hover,
+        .court-card.selected {
+            border-color: var(--primary);
+            background: #f0f7ff;
+            transform: translateY(-5px);
+        }
+
+        .court-card.selected::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: var(--primary);
+        }
+
+        .court-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Calendar */
+        .calendar-container {
+            margin-top: 2rem;
+            background: white;
+            border: 1px solid #eee;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            text-align: center;
+        }
+
+        .calendar-day-header {
+            font-weight: 600;
+            color: var(--text-muted);
+            padding: 10px;
+        }
+
+        .calendar-day {
+            padding: 10px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .calendar-day:hover:not(.disabled) {
+            background: #f0f7ff;
+            color: var(--primary);
+        }
+
+        .calendar-day.selected {
+            background: var(--primary);
+            color: white;
+        }
+
+        .calendar-day.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .calendar-day.today {
+            border: 2px solid var(--accent);
+        }
+
+        /* Live Calendar Indicators */
+        .calendar-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin: 4px auto 0;
+            display: block;
+        }
+
+        .dot-green {
+            background-color: var(--success);
+        }
+
+        .dot-yellow {
+            background-color: var(--warning);
+        }
+
+        .dot-red {
+            background-color: var(--danger);
+        }
+
+        .calendar-legend {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .time-slot {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .time-slot.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Misc */
+        .booking-item {
+            border: 1px solid #eee;
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-pending {
+            color: var(--warning);
+            font-weight: 500;
+        }
+
+        .status-confirmed {
+            color: var(--success);
+            font-weight: 500;
+        }
+
+        .status-rejected {
+            color: var(--danger);
+            font-weight: 500;
+        }
+
+        #toast-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: white;
+            padding: 1rem;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--primary);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: popIn 0.3s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        #loadingOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 4: "Glass & Neon" Visual Overlay --- */
+        /* Strict Constraint: NO changes to margins, padding, width, height, or grid layout. */
+
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            /* Transparent Card BG */
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ff;
+            --deep-bg: #050511;
+
+            /* Override original vars for consistency */
+            --bg-body: var(--deep-bg);
+            --text-dark: #eef2f6;
+            /* Flip text to light */
+            --text-muted: #94a3b8;
+        }
+
+        /* 1. Dramatic Moving Background */
+        body {
+            background: radial-gradient(circle at 10% 20%, rgb(0, 0, 0) 0%, rgb(5, 5, 20) 90%) !important;
+            color: var(--text-dark) !important;
+
+        }
+
+        /* Ambient Background Orbs */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            width: 40vw;
+            height: 40vw;
+            border-radius: 50%;
+            z-index: -2;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: floatOrb 10s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body::before {
+            background: radial-gradient(circle, #3b82f6, transparent 70%);
+            top: -10vw;
+            left: -10vw;
+        }
+
+        body::after {
+            background: radial-gradient(circle, #8b5cf6, transparent 70%);
+            bottom: -10vw;
+            right: -10vw;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(5%, 5%);
+            }
+        }
+
+        /* 2. Glassmorphism for Containers */
+        /* Applying to every container that had a white background */
+        .feature-card,
+        .court-card,
+        .auth-card,
+        .sidebar,
+        .main-panel,
+        .calendar-container,
+        .booking-item,
+        .modal {
+            background: var(--glass-bg) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border) !important;
+            box-shadow: var(--glass-shadow) !important;
+            color: var(--text-dark) !important;
+        }
+
+        /* Sidebar & Modals specifically need solid readability */
+        .sidebar {
+            background: rgba(30, 41, 59, 0.7) !important;
+        }
+
+        .main-panel {
+            background: rgba(30, 41, 59, 0.4) !important;
+        }
+
+        /* 3. Text & Content Refinements */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: white !important;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .text-muted,
+        p,
+        label {
+            color: #cbd5e1 !important;
+        }
+
+        input,
+        select,
+        textarea {
+            background: rgba(0, 0, 0, 0.3) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+        }
+
+        input:focus {
+            border-color: var(--neon-blue) !important;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2), inset 0 0 10px rgba(0, 0, 0, 0.5) !important;
+        }
+
+        /* 4. "Outstanding" Interactions */
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(90deg, #2563eb, #7c3aed) !important;
+            /* Cyber gradient */
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.3) !important;
+            transition: all 0.3s ease !important;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.6) !important;
+            transform: scale(1.05) !important;
+            /* Slight scale, no layout shift */
+        }
+
+        .btn-outline {
+            border-color: rgba(255, 255, 255, 0.3) !important;
+            color: white !important;
+        }
+
+        .btn-outline:hover {
+            background: white !important;
+            color: black !important;
+            box-shadow: 0 0 20px white !important;
+        }
+
+        /* Cards Hover */
+        .feature-card:hover,
+        .court-card:hover {
+            border-color: var(--neon-blue) !important;
+            transform: translateY(-5px) !important;
+            box-shadow: 0 15px 40px rgba(0, 243, 255, 0.15) !important;
+            background: rgba(255, 255, 255, 0.12) !important;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(5, 5, 17, 0.8) !important;
+            backdrop-filter: blur(20px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        }
+
+        .nav-links a.active,
+        .nav-links a:hover {
+            background: transparent !important;
+            color: var(--neon-blue) !important;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        /* Calendar */
+        .calendar-day:hover:not(.disabled) {
+            background: var(--neon-blue) !important;
+            color: black !important;
+            font-weight: bold;
+            box-shadow: 0 0 15px var(--neon-blue) !important;
+        }
+
+        .calendar-day.selected {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6) !important;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.5) !important;
+        }
+
+        .legend-item,
+        .calendar-day-header {
+            color: #94a3b8 !important;
+        }
+
+        /* Loader */
+        #loadingOverlay {
+            background: rgba(0, 0, 0, 0.85) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .spinner {
+            border-top-color: var(--neon-blue) !important;
+            border-left-color: var(--neon-pink) !important;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 6: HCI / High Visibility Overrides --- */
+        /* Overriding Decoration 4/5 strictly for visibility/contrast improvement. */
+
+        :root {
+            /* HIGH CONTRAST VARIABLES */
+            --glass-bg: rgba(15, 23, 42, 0.92) !important;
+            /* almost solid dark blue/slate */
+            --glass-border: rgba(255, 255, 255, 0.3) !important;
+            /* brighter border */
+            --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.6) !important;
+            /* deeper shadow for lift */
+        }
+
+        /* 1. Enhanced Readability for Cards */
+        .feature-card,
+        .court-card,
+        .auth-card,
+        .sidebar,
+        .main-panel,
+        .calendar-container,
+        .booking-item,
+        .modal {
+            background: var(--glass-bg) !important;
+            backdrop-filter: blur(20px) !important;
+            border: 1px solid var(--glass-border) !important;
+            /* Ensure text contrast inside cards is maximum */
+            color: #ffffff !important;
+        }
+
+        /* 2. Text Visibility Boost */
+        body {
+            color: #f8fafc !important;
+            /* Brightest white/gray for body text */
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: #ffffff !important;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+            /* Hard shadow for title legibility */
+            letter-spacing: 0.5px;
+        }
+
+        p,
+        .text-muted,
+        label,
+        li {
+            color: #e2e8f0 !important;
+            /* Light gray, NOT dark gray */
+            font-weight: 500;
+            /* Medium weight for better readability */
+        }
+
+        .court-card p {
+            font-weight: 600 !important;
+            color: #60a5fa !important;
+        }
+
+        /* 3. Input Fields: High Visibility */
+        input,
+        select,
+        textarea {
+            background: rgba(0, 0, 0, 0.7) !important;
+            /* Much darker input bg */
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+            color: #ffffff !important;
+            font-size: 1.05rem !important;
+            /* Slightly larger text */
+        }
+
+        input:focus {
+            background: rgba(0, 0, 0, 0.9) !important;
+            border-color: var(--neon-blue) !important;
+            box-shadow: 0 0 0 3px rgba(0, 243, 255, 0.25) !important;
+            /* Focus ring for accessibility */
+        }
+
+        /* 4. Interactive Elements (Affordance) */
+        .btn-primary {
+            /* Stronger Gradient */
+            background: linear-gradient(135deg, #1d4ed8, #7c3aed) !important;
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.2);
+            transform: translateY(-2px);
+        }
+
+        /* Navbar Visibility */
+        .navbar {
+            background: rgba(15, 23, 42, 0.98) !important;
+            /* Solid navbar for readability */
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links a {
+            color: #ffffff !important;
+            /* Brighter white for Home/About */
+            font-weight: 700;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-links a.active {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.15) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Calendar Days */
+        .calendar-day {
+            background: rgba(255, 255, 255, 0.05);
+            /* Slight fill for day cells */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Modal Legibility */
+        .modal {
+            background: #1e293b !important;
+            /* Fully solid background for modals */
+            border: 2px solid rgba(255, 255, 255, 0.2) !important;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 7: Fix "Invisible Tips" (Contrast Repair) --- */
+
+        /* 1. Fix Toast Popups (JSON Tips) */
+        .toast {
+            background: rgba(15, 23, 42, 0.95) !important;
+            /* Solid Dark BG */
+            color: #ffffff !important;
+            /* Bright White Text */
+            border: 1px solid var(--neon-blue) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+            font-weight: 500 !important;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 2. Fix Validation Error Messages */
+        .error-msg {
+            color: #ff8fa3 !important;
+            /* Bright Salmon/Pink for visibility on dark bg */
+            font-weight: 600 !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            background: rgba(239, 68, 68, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-top: 5px;
+            border-left: 3px solid #ef4444;
+        }
+
+        /* 3. Fix Calendar Legend & Other Small Text */
+        .legend-item {
+            color: #e2e8f0 !important;
+            font-weight: 500;
+        }
+
+        /* 4. Fix Badge Colors */
+        .badge {
+            color: white !important;
+            text-shadow: none;
+        }
+
+        /* 5. Booking Item Status Text */
+        .booking-item h4 {
+            color: white !important;
+        }
+
+        .booking-item p {
+            color: #cbd5e1 !important;
+        }
+
+        /* 6. Ensure no random white-on-white occurs */
+        * {
+            border-color: rgba(255, 255, 255, 0.1);
+            /* Default fallback */
+        }
+
+        /* 7. Modal Text Alignment & color */
+        .modal h2 {
+            color: white !important;
+        }
+
+        .modal p,
+        .modal li {
+            color: #e2e8f0 !important;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 8: Fix Active State Visibility (Dark Text Fix) --- */
+
+        /* 1. Sidebar Active State */
+        .sidebar-menu li.active {
+            background: #f1f5f9 !important;
+            /* Bright White/Gray BG */
+            color: #0f172a !important;
+            /* Dark Navy Text - HIGH CONTRAST */
+            font-weight: 800 !important;
+            border-left: 4px solid var(--neon-blue);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Ensure sidebar icon also turns dark */
+        .sidebar-menu li.active i {
+            color: #2563eb !important;
+            /* Bright Blue Icon */
+        }
+
+        /* 2. Navbar Active Link */
+        .nav-links a.active {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            /* Force Dark Text */
+            font-weight: 700 !important;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2) !important;
+        }
+
+        /* 3. Selected Court Card */
+        .court-card.selected {
+            background: #ffffff !important;
+            border-color: var(--neon-blue) !important;
+        }
+
+        /* Force text inside selected card to be dark */
+        .court-card.selected h3,
+        .court-card.selected p,
+        .court-card.selected .court-icon i {
+            color: #0f172a !important;
+        }
+
+        /* 4. "New Booking" Button Visibility */
+        /* If there are specific buttons that looked invisible, ensure they pop */
+        .btn-primary {
+            color: #ffffff !important;
+            /* Ensure button text is always white */
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+    <style>
+        /* --- DECORATION 12: Fix Hover Visibility (Ghost Text Fix) --- */
+
+        /* 1. Sidebar Hover - Force Dark Text */
+        .sidebar-menu li:hover {
+            background: #f1f5f9 !important;
+            /* Ensure bright background */
+            color: #0f172a !important;
+            /* FORCE Dark Navy Text */
+            font-weight: 700 !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 2. Sidebar Icon Hover - Force Dark/Blue */
+        .sidebar-menu li:hover i {
+            color: #2563eb !important;
+            /* Bright Blue Icon */
+            transform: scale(1.1);
+        }
+
+        /* 3. Navbar Link Hover */
+        .nav-links a:hover {
+            color: #ffffff !important;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* 4. Button Outline Hover */
+        .btn-outline:hover {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            /* Black text on white button */
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        /* 5. User Profile Badge Hover (just in case) */
+        .user-profile:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+    <style>
+        /* --- DECORATION 13: Enhanced Search Bar (Bigger & Better) --- */
+
+        /* 1. Search Bar Wrapper */
+        .search-bar {
+            background: transparent !important;
+            /* Remove wrapper bg if any */
+            padding: 0 !important;
+            box-shadow: none !important;
+            margin-bottom: 2rem !important;
+            position: relative;
+        }
+
+        /* 2. Search Input Field */
+        #courtSearch {
+            height: 60px !important;
+            /* Much Taller */
+            font-size: 1.25rem !important;
+            /* Larger Text */
+            padding: 0 20px 0 60px !important;
+            /* Space for icon */
+            border-radius: 30px !important;
+            /* Pill Shape */
+
+            /* Visibility & Glass */
+            background: rgba(255, 255, 255, 0.15) !important;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2) !important;
+            color: #ffffff !important;
+
+            /* Smooth Transition */
+            transition: all 0.3s ease !important;
+            width: 100% !important;
+        }
+
+        /* 3. Placeholder Color */
+        #courtSearch::placeholder {
+            color: rgba(255, 255, 255, 0.7) !important;
+            font-weight: 400;
+        }
+
+        /* 4. Focus State (Neon Glow) */
+        #courtSearch:focus {
+            background: rgba(255, 255, 255, 0.25) !important;
+            border-color: var(--neon-blue) !important;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.3) !important;
+            transform: scale(1.02);
+        }
+
+        /* 5. Search Icon Positioning */
+        .search-bar i {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.4rem !important;
+            color: var(--neon-blue) !important;
+            z-index: 10;
+            pointer-events: none;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 14: Fix Time Slot & End Time Visibility --- */
+
+        /* 1. Time Slot Buttons (Default) */
+        .time-slot {
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+            background: rgba(255, 255, 255, 0.05) !important;
+            color: #ffffff !important;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .time-slot:hover {
+            border-color: var(--neon-blue) !important;
+            background: rgba(0, 243, 255, 0.1) !important;
+        }
+
+        /* 2. Selected Time Slot (HIGH VISIBILITY) */
+        .time-slot.selected {
+            background: var(--neon-blue) !important;
+            /* Bright Cyan/Blue */
+            color: #000000 !important;
+            /* Black Text */
+            border-color: var(--neon-blue) !important;
+            font-weight: 800 !important;
+            box-shadow: 0 0 15px var(--neon-blue) !important;
+            transform: scale(1.05);
+        }
+
+        /* 3. End Time Text Display */
+        #endTimeDisplay {
+            color: #00ff9d !important;
+            /* Bright Neon Green */
+            font-size: 1.2rem !important;
+            font-weight: 700 !important;
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+            margin-top: 1.5rem !important;
+            padding: 10px;
+            background: rgba(0, 255, 157, 0.1);
+            border-radius: 8px;
+            display: inline-block;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+        }
+
+        /* 4. Duration Dropdown Visibility */
+        #bookingDuration {
+            background: rgba(0, 0, 0, 0.7) !important;
+            color: white !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 15: Fix Complaint Visibility (Badges & Replies) --- */
+
+        /* 1. Admin Reply Box Override (Targets JS inline style) */
+        /* Note: JS uses style="background:#f0f9ff; ..." so we use attribute selector */
+        #adminComplaintsList div[style*="background:#f0f9ff"],
+        #adminComplaintsList div[style*="background: #f0f9ff"] {
+            background: rgba(255, 255, 255, 0.1) !important;
+            /* Glassy Dark */
+            color: #ffffff !important;
+            /* Bright Text */
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 2. Admin Label inside reply */
+        #adminComplaintsList div strong {
+            color: var(--neon-blue) !important;
+            /* "Admin:" text in Blue */
+        }
+
+        /* 3. Status Badges in Complaints */
+        /* Targets the span.badge inside the list */
+        #adminComplaintsList .badge {
+            background: var(--neon-blue) !important;
+            /* Make it POP */
+            color: #000000 !important;
+            /* Dark text for contrast */
+            box-shadow: 0 0 10px var(--neon-blue);
+            font-weight: 700 !important;
+            border: none !important;
+        }
+
+        /* 4. Complaint Item Container Override */
+        /* Ensure the container itself isn't interfering */
+        #adminComplaintsList .booking-item {
+            border-left: 4px solid var(--neon-blue) !important;
+            background: rgba(15, 23, 42, 0.6) !important;
+            /* Ensure separation */
+        }
+
+        /* 5. View File Button Visibility */
+        #adminComplaintsList .btn-outline {
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.5) !important;
+        }
+
+        #adminComplaintsList .btn-outline:hover {
+            background: white !important;
+            color: black !important;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 16: Notification Highlights & Better Read States --- */
+
+        /* 1. Base Notification Item */
+        .notification-item {
+            padding: 15px !important;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+            /* Set in specific states */
+        }
+
+        /* 2. Unread State (Bright & Glowing) */
+        .notification-item.is-unread {
+            background: rgba(0, 243, 255, 0.1) !important;
+            border-left-color: var(--neon-blue) !important;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.05);
+        }
+
+        .notification-item.is-unread p {
+            color: #ffffff !important;
+            font-weight: 700 !important;
+        }
+
+        /* 3. Read State (Glassy & Subtle, NOT Dull Gray) */
+        .notification-item.is-read {
+            background: rgba(255, 255, 255, 0.03) !important;
+            /* Very subtle glass */
+            border-left-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .notification-item.is-read p {
+            color: rgba(255, 255, 255, 0.7) !important;
+            /* Visible but muted */
+            font-weight: 400 !important;
+        }
+
+        /* 4. Keyword Highlights (Neon Glows) */
+        .highlight-success {
+            color: #00ff9d !important;
+            /* Bright Green */
+            text-shadow: 0 0 8px rgba(0, 255, 157, 0.6);
+            font-weight: 800;
+        }
+
+        .highlight-danger {
+            color: #ff0055 !important;
+            /* Neon Red */
+            text-shadow: 0 0 8px rgba(255, 0, 85, 0.6);
+            font-weight: 800;
+        }
+
+        .highlight-neutral {
+            color: var(--neon-blue) !important;
+            text-shadow: 0 0 8px var(--neon-blue);
+            font-weight: 800;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 17: Visible 'Mark All Read' & Clean Read States --- */
+
+        /* 1. Mark All Read Button (HIGH VISIBILITY) */
+        /* Currently it's a generic .btn-outline inside #notificationsList header */
+        #notificationsList button {
+            background: var(--neon-blue) !important;
+            color: #000000 !important;
+            border: none !important;
+            font-weight: 800 !important;
+            text-transform: uppercase;
+            font-size: 0.85rem !important;
+            padding: 8px 15px !important;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        #notificationsList button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.6);
+            background: #ffffff !important;
+        }
+
+        /* 2. Read State Definition (Grey/Glassy) */
+        /* Reinforcing this to ensure it looks 'inactive' but readable */
+        .notification-item.is-read {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border-left: 4px solid #555 !important;
+            /* Grey border */
+            opacity: 0.8;
+        }
+
+        .notification-item.is-read p {
+            color: #ccc !important;
+            /* Light Grey text */
+            font-weight: 400 !important;
+        }
+
+        .notification-item.is-read small {
+            color: #888 !important;
+        }
+
+        /* 3. Unread State (Keep it popping) */
+        .notification-item.is-unread {
+            border-left: 4px solid var(--neon-blue) !important;
+            background: rgba(0, 243, 255, 0.08) !important;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 18: Booking Quota Styles --- */
+
+        /* 1. Court Card Updates */
+        .court-card {
+            position: relative;
+            /* For absolute positioning of badge */
+            overflow: visible !important;
+            /* Allow badge to overlap if needed */
+        }
+
+        /* 2. Quota Badge */
+        .quota-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            /* Dark semi-transparent bg */
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 5;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 3. Quota Status Colors */
+        .quota-good {
+            color: #00ff9d !important;
+            /* Neon Green */
+            border-color: rgba(0, 255, 157, 0.3);
+            text-shadow: 0 0 5px rgba(0, 255, 157, 0.4);
+        }
+
+        .quota-full {
+            color: #ff0055 !important;
+            /* Neon Red */
+            border-color: rgba(255, 0, 85, 0.3);
+            text-shadow: 0 0 5px rgba(255, 0, 85, 0.4);
+        }
+
+        /* 4. Filter Input Update (Optional Polish) */
+        #courtSearch {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 20: About Modal & Branding --- */
+
+        :root {
+            --gradient-primary: linear-gradient(135deg, #00f3ff 0%, #0066ff 100%);
+            --neon-green: #00ff9d;
+            --text-muted: #94a3b8;
+        }
+
+        /* Modal Animation */
+        #aboutModal .modal {
+            animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-origin: center;
+        }
+
+        @keyframes modalPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* List Item Hover in Modal */
+        #aboutModal .modal div[style*="grid"] div:hover {
+            transform: translateX(5px);
+            transition: transform 0.3s ease;
+        }
+
+        /* Navbar About Button Active State */
+        .sidebar-menu li[onclick*="openAboutModal"]:active {
+            transform: scale(0.95);
+        }
+
+        /* Feature Icons Glow */
+        .fa-check-circle {
+            filter: drop-shadow(0 0 5px var(--neon-green));
+        }
+
+        /* --- DECORATION 34: Scrollable Content Fixes --- */
+        .complaint-scroll-box {
+            max-height: 150px;
+            overflow-y: auto;
+            padding-right: 5px;
+            margin: 10px 0;
+            /* Custom Scrollbar */
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) #f1f1f1;
+        }
+
+        .complaint-scroll-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .complaint-scroll-box::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .complaint-scroll-box::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .complaint-scroll-box::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .list-scroll-container {
+            max-height: 500px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+
+        /* Image Preview Modal */
+        #imagePreviewModal .modal {
+            max-width: 800px;
+            width: 90%;
+            background: transparent;
+            box-shadow: none;
+            padding: 0;
+            text-align: center;
+        }
+
+        #imagePreviewModal img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: var(--radius);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--neon-blue);
+        }
+    </style>
+    <style>
+        /* --- DECORATION 21: About Page Styles --- */
+
+        /* 1. About Page Hero Polish */
+        #about-page .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://korporat.uthm.edu.my/images/phocadownload/03-Virtual-Digital-UTHM-Background-2025.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* 2. Responsive Grid for About Page */
+        @media (max-width: 768px) {
+            #about-page .container div[style*="grid-template-columns: 1fr 1fr"] {
+                grid-template-columns: 1fr !important;
+                gap: 2rem !important;
+            }
+
+            #about-page .container div[style*="grid-template-columns: repeat(2, 1fr)"] {
+                /* 2 columns is fine for features even on mobile, maybe gap adjustments */
+                gap: 1rem !important;
+            }
+        }
+
+        /* 3. Feature Card Hover Effect */
+        #about-page .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+            /* Ensure glass bg */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        #about-page .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 243, 255, 0.2);
+            border-color: var(--neon-blue);
+        }
+
+        /* 4. Fix Lint Warning */
+        #aboutModal h2 {
+            background-clip: text !important;
+            -webkit-background-clip: text !important;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 22: Contact Info Styles --- */
+
+        /* 1. Contact Card Hover */
+        #about-page .contact-item:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: var(--neon-blue) !important;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 2. Link Hover */
+        #about-page .contact-item a:hover {
+            color: var(--neon-green) !important;
+            text-decoration: underline;
+        }
+
+        /* 3. Mobile Adjustments for Contact Grid */
+        @media (max-width: 768px) {
+            #about-page .contact-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* 4. Fix Lint Warning (Background Clip) */
+        #aboutModal h2 {
+            background-clip: text !important;
+            -webkit-background-clip: text !important;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 25: Disabled Courts (Full Quota) --- */
+
+        .court-card.disabled {
+            opacity: 0.5;
+            cursor: not-allowed !important;
+            filter: grayscale(80%);
+            /* pointer-events: none;  <-- Optional: Removes all mouse interaction including tooltips if any. 
+               Safe to keep standard cursor:not-allowed for feedback. 
+               Actually, if we remove onclick, pointer-events:none ensures no hover effects too. */
+            pointer-events: none;
+        }
+
+        /* Ensure no hover effects on disabled cards */
+        .court-card.disabled:hover {
+            transform: none !important;
+            box-shadow: none !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 26: Quota Feedback Styles --- */
+
+        /* Override disabled state to ALLOW clicks */
+        .court-card.disabled {
+            opacity: 0.5;
+            cursor: not-allowed !important;
+            /* Visual cue */
+            filter: grayscale(80%);
+            pointer-events: auto !important;
+            /* Vital: Allows click to trigger logic */
+        }
+
+        /* Hover on disabled: Shake effect or red border to indicate error? */
+        .court-card.disabled:hover {
+            transform: none !important;
+            border-color: var(--neon-red) !important;
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.2) !important;
+        }
+    </style>
+    <style>
+        /* --- DECORATION 27: Neon Gradient Logo --- */
+
+        /* 1. Logo Container */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        /* 2. Logo Icon (Running Man) */
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00f3ff, #0066ff);
+            border-radius: 50%;
+            /* Circle */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.9);
+            /* Neon Glow */
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        /* 3. Logo Text */
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            /* Extra Bold */
+            color: white;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* 4. Highlight Text (E-Court) */
+        .logo-text .highlight {
+            background: linear-gradient(to right, #00f3ff, #00ff9d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        /* Mobile Adjustment */
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 1.2rem;
+            }
+
+            .logo-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+    <style>
+        /* --- DECORATION 28: Brighter Court Icons --- */
+
+        /* 1. Bright Neon Color for Active Icons */
+        .court-icon {
+            color: #00f3ff !important;
+            /* Bright Cyan */
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+            /* Glow */
+            opacity: 1 !important;
+        }
+
+        /* 2. Slightly different color for disabled icons to show state */
+        .court-card.disabled .court-icon {
+            color: #64748b !important;
+            /* Muted Blue-Grey */
+            text-shadow: none;
+            opacity: 0.5 !important;
+        }
+
+        /* 3. Increase Icon Size slightly for better visibility */
+        .court-icon i {
+            font-size: 2.5rem;
+            /* Make it pop */
+        }
+    </style>
+    <style>
+        /* --- DECORATION 29: Brighter Home Icons --- */
+
+        /* Target Landing Page Feature Icons specifically */
+        .features .feature-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 10px currentColor);
+            /* Glow based on color */
+            transition: all 0.3s ease;
+        }
+
+        /* 1. Easy Booking */
+        .features .feature-card:nth-child(1) i {
+            color: #00f3ff;
+            /* Neon Cyan */
+        }
+
+        /* 2. For Everyone */
+        .features .feature-card:nth-child(2) i {
+            color: #bc13fe;
+            /* Neon Purple */
+        }
+
+        /* 3. Mobile Friendly */
+        .features .feature-card:nth-child(3) i {
+            color: #00ff9d;
+            /* Neon Green */
+        }
+
+        /* Hover Effect */
+        .features .feature-card:hover i {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 0 20px currentColor);
+        }
+    </style>
+    <style>
+        /* --- DECORATION 30: World Class Facilities Icons --- */
+
+        /* Base Icon Styling */
+        .facilities-showcase i {
+            font-size: 3.5rem !important;
+            /* Bigger */
+            margin-bottom: 15px !important;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 8px currentColor);
+            /* Glow */
+            opacity: 1 !important;
+        }
+
+        /* 1. Swimming (Cyan) */
+        .facilities-showcase div:nth-child(1) i {
+            color: #00f3ff !important;
+        }
+
+        /* 2. Gym (Purple) */
+        .facilities-showcase div:nth-child(2) i {
+            color: #bc13fe !important;
+        }
+
+        /* 3. Track (Green) */
+        .facilities-showcase div:nth-child(3) i {
+            color: #00ff9d !important;
+        }
+
+        /* 4. Futsal (Orange) */
+        .facilities-showcase div:nth-child(4) i {
+            color: #ff8c00 !important;
+        }
+
+        /* 5. Tennis (Yellow) */
+        .facilities-showcase div:nth-child(5) i {
+            color: #ffd700 !important;
+        }
+
+        /* Hover Effect for Facilities */
+        .facilities-showcase div:hover i {
+            transform: scale(1.2) translateY(-5px);
+            filter: drop-shadow(0 0 15px currentColor);
+        }
+    </style>
+    <style>
+        /* --- Fix for Auth Card Visibility (User Request) --- */
+        /* Overrides the Glass & Neon dark theme specifically for the login/register forms */
+
+        .auth-card {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+            backdrop-filter: none !important;
+        }
+
+        .auth-card h2 {
+            color: #1e293b !important;
+            text-shadow: none !important;
+            margin-bottom: 1.5rem !important;
+        }
+
+        .auth-card label {
+            color: #475569 !important;
+            font-weight: 600 !important;
+        }
+
+        .auth-card p,
+        .auth-card a {
+            color: #64748b !important;
+            text-shadow: none !important;
+        }
+
+        .auth-card a {
+            color: var(--secondary) !important;
+            /* Use the brighter blue */
+        }
+
+        .auth-card input,
+        .auth-card select {
+            background: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #1e293b !important;
+            box-shadow: none !important;
+        }
+
+        .auth-card input:focus {
+            background: #ffffff !important;
+            border-color: var(--secondary) !important;
+            box-shadow: 0 0 0 3px rgba(44, 116, 179, 0.2) !important;
+        }
+
+        .auth-card .btn-primary {
+            background: var(--primary) !important;
+            /* Restore solid primary color */
+            color: white !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+            border: none !important;
+        }
+
+        .auth-card .btn-primary:hover {
+            background: var(--primary-light) !important;
+            transform: translateY(-2px) !important;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="confetti-canvas"></canvas>
+    <div id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo" onclick="app.navigateTo('landing')">
+                <div class="logo-icon" style="overflow:hidden; padding:0;"><img
+                        src="https://i.imgur.com/Xp3vitW.png"
+                        alt="Logo" style="width:100%; height:100%; object-fit:cover;"></div>
+                <div class="logo-text">UTHM <span class="highlight">E-Court</span></div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="app.navigateTo('landing')"><i class="fas fa-home"></i> Home</a></li>
+                <li>
+                    <a href="#" onclick="app.navigateTo('about-page')">
+                        <span
+                            style="background: #dfe6e9; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #2d3436; margin-right: 8px;">
+                            <i class="fas fa-info" style="font-size: 12px;"></i>
+                        </span>
+                        About
+                    </a>
+                </li>
+
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <button class="btn btn-outline" onclick="app.navigateTo('login')">Login</button>
+                <button class="btn btn-primary" onclick="app.navigateTo('register')">Register</button>
+            </div>
+        </div>
+        </div>
+        </div>
+    </nav>
+
+    <main id="app">
+        <!-- LANDING PAGE -->
+        <section id="landing" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Book Your Court at <span class="highlight">@UTHM</span></h1>
+                    <p>Premium sports facilities for Students and Staff</p>
+
+                    <button class="btn btn-primary btn-lg" onclick="app.navigateTo('login')">Book Now <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="features container">
+                <div class="feature-card"><i class="fas fa-calendar-check"></i>
+                    <h3>Easy Booking</h3>
+                    <p>Real-time availability</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-users"></i>
+                    <h3>For Everyone</h3>
+                    <p>Student & Staff privileges</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-bolt"></i>
+                    <h3>Instant Access</h3>
+                    <p>Book in seconds</p>
+                </div>
+            </div>
+            <!-- World Class Facilities (Carousel) -->
+            <style>
+                .facility-carousel-container {
+                    overflow: hidden;
+                    width: 100%;
+                    max-width: 1200px;
+                    margin: 4rem auto 0;
+                    position: relative;
+                    padding: 20px 0;
+                    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+                    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+                }
+
+                .facility-track {
+                    display: flex;
+                    gap: 20px;
+                    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+                    width: max-content;
+                    padding: 0 50px;
+                    /* Initial offset */
+                }
+
+                .facility-card {
+                    min-width: 280px;
+                    max-width: 280px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 15px;
+                    padding: 15px;
+                    text-align: center;
+                    backdrop-filter: blur(10px);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    transition: all 0.3s ease;
+                    flex-shrink: 0;
+                }
+
+                .facility-card:hover {
+                    border-color: var(--neon-blue);
+                    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+                    transform: translateY(-5px) scale(1.02);
+                    background: rgba(255, 255, 255, 0.1);
+                }
+
+                .facility-img-box {
+                    width: 100%;
+                    height: 160px;
+                    border-radius: 10px;
+                    overflow: hidden;
+                    margin-bottom: 15px;
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    position: relative;
+                }
+
+                .facility-img-box img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    transition: transform 0.5s ease;
+                }
+
+                .facility-card:hover .facility-img-box img {
+                    transform: scale(1.1);
+                }
+
+                .facility-title {
+                    color: #fff;
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 1.1rem;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    font-weight: 600;
+                    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+                }
+
+                /* Nav Buttons */
+                .carousel-nav-btn {
+                    position: absolute;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: rgba(0, 0, 0, 0.6);
+                    color: white;
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    font-size: 1.2rem;
+                    cursor: pointer;
+                    z-index: 10;
+                    backdrop-filter: blur(5px);
+                    transition: all 0.3s ease;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .carousel-nav-btn:hover {
+                    background: var(--neon-blue);
+                    color: black;
+                    box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+                }
+
+                .nav-prev {
+                    left: 10px;
+                }
+
+                .nav-next {
+                    right: 10px;
+                }
+            </style>
+
+            <section class="container" style="text-align:center;">
+                <h2
+                    style="margin-top: 5rem; margin-bottom: 30px; text-shadow: 0 0 15px var(--neon-blue); color: #fff; font-size: 2.5rem;">
+                    World Class <span style="color:var(--neon-blue)">Facilities</span>
+                </h2>
+
+                <div class="facility-carousel-container">
+                    <button class="carousel-nav-btn nav-prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-nav-btn nav-next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+                    <div class="facility-track" id="facilityTrack">
+                        <!-- Items injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <script>
+    const app = {
+        user: null,
+        API_BASE_URL: 'http://localhost/uthm-ecourt/api',
+        data: { bookings: [], notifications: [], complaints: [], feedbacks: [] },
+        config: { studentMinDays: 7, staffMinDays: 3, studentMaxBookings: 3, staffMaxBookings: 5 },
+        currentDate: new Date(),
+        selectedCourt: null,
+        selectedDate: null,
+        selectedTime: null,
+        facilityInterval: null,
+
+        courts: [
+            { name: 'Badminton', icon: 'fas fa-feather-alt', count: 4 },
+            { name: 'Futsal', icon: 'fas fa-futbol', count: 2 },
+            { name: 'Tennis', icon: 'fas fa-table-tennis', count: 3 },
+            { name: 'Mini Stadium', icon: 'fas fa-running', count: 1 },
+            { name: 'Volleyball', icon: 'fas fa-volleyball-ball', count: 2 },
+            { name: 'Football', icon: 'fas fa-futbol', count: 1 },
+            { name: 'Netball', icon: 'fas fa-basketball-ball', count: 2 },
+            { name: 'Archery', icon: 'fas fa-bullseye', count: 10 },
+            { name: 'Ping Pong', icon: 'fas fa-table-tennis', count: 6 }
+        ],
+
+        facilities: [
+            { name: "Mini Stadium", img: "https://www.uthm.edu.my/images/uthm/Facility/Sports/SportMinistadium.png" },
+            { name: "Netball Court", img: "https://www.uthm.edu.my/images/uthm/Facility/Sports/netball.jpg" },
+            { name: "Badminton Courts", img: "https://www.uthm.edu.my/images/uthm/Facility/Sports/sportsbadmintonc.png" },
+            { name: "Tennis Courts", img: "https://www.uthm.edu.my/images/uthm/Facility/Sports/sporttenis.png" },
+            { name: "Football Field", img: "https://www.uthm.edu.my/images/uthm/Facility/Sports/sportfootball.png" },
+            { name: "Volley Courts", img: "https://www.uthm.edu.my/images/uthm/Facility/Sports/sportbolatampar.png" },
+            { name: "Archery", img: "https://www.uthm.edu.my/images/uthm/Facility/Sports/panah.jpg" },
+            { name: "Ping Pong", img: "https://www.uthm.edu.my/images/uthm/Facility/Sports/sportpimpong.png" }
+        ],
+
+        init: () => {
+            app.checkAuth();
+            app.setupEventListeners();
+            
+            // Fix: Start carousel immediately if on landing page
+            const currentPage = app.user ? (app.user.role === 'admin' ? 'admin-panel-page' : 'my-bookings-page') : 'landing';
+            app.navigateTo(currentPage);
+        },
+
+        checkAuth: () => {
+            const savedUser = localStorage.getItem('uthm_user');
+            if (savedUser) app.user = JSON.parse(savedUser);
+        },
+
+        setupEventListeners: () => {
+            const loginForm = document.getElementById('loginForm');
+            if (loginForm) {
+                loginForm.onsubmit = (e) => { e.preventDefault(); app.login(); };
+            }
+            const registerForm = document.getElementById('registerForm');
+            if (registerForm) {
+                registerForm.onsubmit = (e) => { e.preventDefault(); app.register(); };
+            }
+            const complaintForm = document.getElementById('complaintForm');
+            if (complaintForm) {
+                complaintForm.onsubmit = (e) => { e.preventDefault(); app.submitComplaint(); };
+            }
+        },
+
+        // --- AUTHENTICATION ---
+        login: async () => {
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const pass = document.getElementById('loginPassword').value;
+
+            if (!email || !pass) return app.showToast('Enter credentials', 'error');
+
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            try {
+                const response = await fetch(`${app.API_BASE_URL}/login.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, password: pass })
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    app.user = { 
+                        id: result.user.id, 
+                        name: result.user.full_name, 
+                        email: result.user.email, 
+                        role: result.user.user_type.toLowerCase() // Force lowercase for logic
+                    };
+                    localStorage.setItem('uthm_user', JSON.stringify(app.user));
+                    app.showToast(`Logged in as ${app.user.role}`, 'success');
+                    
+                    if (app.user.role === 'admin') {
+                        app.navigateTo('admin-panel-page');
+                    } else {
+                        app.navigateTo('my-bookings-page');
+                    }
+                } else {
+                    app.showToast(result.message, 'error');
+                }
+            } catch (error) {
+                app.showToast('Login Failed: Server Error', 'error');
+            } finally {
+                document.getElementById('loadingOverlay').style.display = 'none';
+            }
+        },
+
+        register: async () => {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const role = document.getElementById('regRole').value;
+            const pass = document.getElementById('regPassword').value;
+
+            if (!email.endsWith('uthm.edu.my')) return app.showToast('Use UTHM email', 'error');
+
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            try {
+                const response = await fetch(`${app.API_BASE_URL}/register.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ full_name: name, email: email, user_type: role, password: pass })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    app.showToast(result.message, 'success');
+                    app.navigateTo('login');
+                } else {
+                    app.showToast(result.message, 'error');
+                }
+            } catch (e) { app.showToast('Registration Error', 'error'); }
+            document.getElementById('loadingOverlay').style.display = 'none';
+        },
+
+        // --- NAVIGATION & DYNAMIC CONTENT ---
+        navigateTo: (pageId) => {
+            // Security: Block students from Admin Panel
+            if (pageId === 'admin-panel-page' && (!app.user || app.user.role !== 'admin')) {
+                app.showToast("Access Denied", "error");
+                return app.navigateTo('landing');
+            }
+
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) targetPage.classList.add('active');
+
+            // Handle World Class Facilities Carousel
+            if (pageId === 'landing') {
+                app.renderLandingFacilities();
+            }
+
+            if (app.user) {
+                app.updateUserInfo();
+                if (pageId === 'my-bookings-page') app.loadUserBookings();
+                if (pageId === 'notifications-page') app.loadNotifications();
+                if (pageId === 'admin-panel-page') app.renderAdminPanel();
+                if (pageId === 'booking-page') app.renderCourts();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        renderLandingFacilities: () => {
+            const track = document.getElementById('facilityTrack');
+            if (!track) return;
+            track.innerHTML = app.facilities.map(f => `
+                <div class="facility-card">
+                    <div class="facility-img-box"><img src="${f.img}" alt="${f.name}"></div>
+                    <div class="facility-title" style="color:white; font-weight:bold;">${f.name}</div>
+                </div>
+            `).join('');
+            
+            // Re-init carousel logic
+            setTimeout(() => app.initCarouselControls(), 100);
+        },
+
+        initCarouselControls: () => {
+            const track = document.getElementById('facilityTrack');
+            const nextBtn = document.getElementById('nextBtn');
+            const prevBtn = document.getElementById('prevBtn');
+            if(!track) return;
+
+            let index = 0;
+            const cardWidth = 300; 
+
+            const slide = () => {
+                const maxI = app.facilities.length - 1;
+                if (index > maxI) index = 0;
+                if (index < 0) index = maxI;
+                track.style.transform = `translateX(-${index * cardWidth}px)`;
+            };
+
+            if(nextBtn) nextBtn.onclick = () => { index++; slide(); };
+            if(prevBtn) prevBtn.onclick = () => { index--; slide(); };
+            
+            if (app.facilityInterval) clearInterval(app.facilityInterval);
+            app.facilityInterval = setInterval(() => { index++; slide(); }, 3000);
+        },
+
+        updateUserInfo: () => {
+            document.querySelectorAll('.userNameDisplay').forEach(el => el.textContent = app.user.name);
+            document.querySelectorAll('.userRoleBadgeDisplay').forEach(el => el.textContent = app.user.role.toUpperCase());
+            // Show Admin Panel tab only for Admins
+            document.querySelectorAll('.adminTabDisplay').forEach(el => {
+                el.style.display = (app.user.role === 'admin') ? 'flex' : 'none';
+            });
+        },
+
+        // --- DATABASE FETCHERS ---
+        loadUserBookings: async () => {
+            const list = document.getElementById('bookingsList');
+            try {
+                const res = await fetch(`${app.API_BASE_URL}/get_user_bookings.php?user_id=${app.user.id}`);
+                const result = await res.json();
+                if (result.success && result.data.length > 0) {
+                    list.innerHTML = result.data.map(b => `
+                        <div class="booking-item">
+                            <div><strong>${b.court_name}</strong><br><small>${b.booking_date} | ${b.booking_time}</small></div>
+                            <div class="status-${b.status.toLowerCase()}">${b.status}</div>
+                        </div>
+                    `).join('');
+                } else { list.innerHTML = '<div class="empty-state">No bookings found.</div>'; }
+            } catch (e) { list.innerHTML = 'Error loading bookings.'; }
+        },
+
+        renderAdminPanel: async () => {
+            const reqList = document.getElementById('adminRequestsList');
+            if (!reqList) return;
+            try {
+                const res = await fetch(`${app.API_BASE_URL}/get_admin_data.php`);
+                const result = await res.json();
+                if (result.success) {
+                    document.getElementById('pendingCount').textContent = result.bookings.length;
+                    document.getElementById('totalBookingsCount').textContent = result.stats.bookings;
+                    reqList.innerHTML = result.bookings.map(b => `
+                        <div class="booking-item">
+                            <div><strong>${b.court_name}</strong><br><small>By: ${b.userName} | ${b.booking_date}</small></div>
+                            <div style="display:flex; gap:10px;">
+                                <button class="btn btn-success btn-sm" onclick="app.updateBookingStatus(${b.id}, 'Confirmed')">Approve</button>
+                                <button class="btn btn-danger btn-sm" onclick="app.updateBookingStatus(${b.id}, 'Rejected')">Reject</button>
+                            </div>
+                        </div>`).join('');
+                }
+            } catch (e) { app.showToast('Admin data error', 'error'); }
+        },
+
+        updateBookingStatus: async (id, newStatus) => {
+            const res = await fetch(`${app.API_BASE_URL}/update_booking_status.php`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ booking_id: id, status: newStatus })
+            });
+            const result = await res.json();
+            if (result.success) {
+                app.showToast(`Booking ${newStatus}`, 'success');
+                app.renderAdminPanel();
+            }
+        },
+
+        // --- UTILITIES ---
+        showToast: (msg, type = 'info') => {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<i class="fas fa-info-circle"></i> ${msg}`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        },
+
+        logout: () => { localStorage.removeItem('uthm_user'); app.user = null; location.reload(); },
+        
+        // Modal Handlers
+        openFeedbackModal: () => document.getElementById('feedbackModal').style.display = 'flex',
+        closeFeedbackModal: () => document.getElementById('feedbackModal').style.display = 'none',
+        openAboutModal: () => document.getElementById('aboutModal').style.display = 'flex',
+        closeAboutModal: () => document.getElementById('aboutModal').style.display = 'none'
+    };
+
+    const confetti = { fire: () => { console.log("Confetti!"); } };
+    document.addEventListener('DOMContentLoaded', app.init);
+</script>
+        </section>
+
+        <!-- AUTH PAGES -->
+        <section id="login" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2>Welcome Back</h2>
+                    <form id="loginForm" novalidate>
+                        <div class="form-group"><label>Email</label><input type="email" id="loginEmail" required>
+                            <div class="error-msg">Valid email required.</div>
+                        </div>
+                        <div class="form-group"><label>Password</label><input type="password" id="loginPassword"
+                                required>
+                            <div class="error-msg">Password required.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Login</button>
+                    </form>
+                    <p style="text-align:center; margin-top:1rem;">No account? <a href="#"
+                            onclick="app.navigateTo('register')"
+                            style="color:var(--neon-blue); font-weight:bold; text-decoration: underline;">Register</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2>Create Account</h2>
+                    <form id="registerForm" novalidate>
+                        <div class="form-group"><label>Name</label><input type="text" id="regName" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="regEmail" required></div>
+                        <div class="form-group">
+    <label>Role</label>
+    <select id="regRole">
+        <option value="student">Student</option>
+        <option value="staff">Staff</option>
+        <option value="admin">Admin</option> </select>
+</div>
+                        <div class="form-group"><label>Password</label><input type="password" id="regPassword" required
+                                minlength="6"></div>
+                        <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+                    </form>
+                    <p style="text-align:center; margin-top:1rem;">Have account? <a href="#"
+                            onclick="app.navigateTo('login')"
+                            style="color:var(--neon-blue); font-weight:bold; text-decoration: underline;">Login</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking-page" class="page">
+            <div class="container" style="padding-top: 2rem;">
+                <button class="btn btn-outline" onclick="app.navigateTo('my-bookings-page')"
+                    style="margin-bottom: 1rem;">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <div class="main-panel" style="min-height: 80vh;">
+                    <h2>Book a Court</h2>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="courtSearch" placeholder="Search courts (e.g. Badminton, Gym)..."
+                            onkeyup="app.filterCourts()">
+                    </div>
+                    <div class="court-selection" id="courtList">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div id="bookingFormSection" style="display:none; margin-top: 2rem;">
+                        <h3 id="selectedCourtTitle">Selected: Court</h3>
+                        <div class="calendar-container">
+                            <div class="calendar-header">
+                                <h4 id="currentMonthYear">Month Year</h4>
+                                <div>
+                                    <button class="btn btn-outline btn-sm" onclick="app.changeMonth(-1)"><i
+                                            class="fas fa-chevron-left"></i></button>
+                                    <button class="btn btn-outline btn-sm" onclick="app.changeMonth(1)"><i
+                                            class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="calendar-grid" id="calendarGrid"></div>
+                            <div id="timeSlotSection" style="display:none;">
+                                <h4 style="margin-top:1.5rem;">Select Time Slot</h4>
+                                <div class="time-slots" id="timeSlots"></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.submitBooking()" style="margin-top: 2rem;">Confirm
+                            Booking</button>
+                        <button class="btn btn-outline"
+                            onclick="document.getElementById('bookingFormSection').style.display='none'">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MY BOOKINGS PAGE -->
+        <section id="my-bookings-page" class="page">
+            <div class="container dashboard-container">
+                <aside class="sidebar">
+                    <div class="user-profile">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <h3 class="userNameDisplay">User</h3>
+                        <span class="badge userRoleBadgeDisplay">Student</span>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li class="active" onclick="app.navigateTo('my-bookings-page')"><i
+                                class="fas fa-ticket-alt"></i> My Bookings</li>
+                        <li onclick="app.navigateTo('booking-page')"><i class="fas fa-plus-circle"></i> New Booking</li>
+                        <li onclick="app.navigateTo('notifications-page')"><i class="fas fa-bell"></i> Notifications
+                            <span class="badge-count notifCountDisplay">0</span>
+                        </li>
+                        <li onclick="app.navigateTo('complaints-page')"><i class="fas fa-exclamation-circle"></i>
+                            Complaint</li>
+                        <li class="adminTabDisplay" style="display:none;" onclick="app.navigateTo('admin-panel-page')">
+                            <i class="fas fa-user-shield"></i> Admin Panel
+                        </li>
+                        <li onclick="app.openFeedbackModal()"><i class="fas fa-star"></i> Feedback</li>
+                        <li onclick="app.openAboutModal()"><i class="fas fa-info-circle"></i> About</li>
+                        <li onclick="app.logout()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+                    </ul>
+                </aside>
+                <div class="main-panel">
+                    <h2>My Bookings</h2>
+                    <div style="margin-bottom: 1rem;">
+                        <button class="btn btn-primary" onclick="app.navigateTo('booking-page')"><i
+                                class="fas fa-plus"></i> New Booking</button>
+                    </div>
+                    <div class="bookings-list" id="bookingsList">
+                        <div class="empty-state">No bookings found.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTIFICATIONS PAGE -->
+        <section id="notifications-page" class="page">
+            <div class="container dashboard-container">
+                <aside class="sidebar">
+                    <div class="user-profile">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <h3 class="userNameDisplay">User</h3>
+                        <span class="badge userRoleBadgeDisplay">Student</span>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li onclick="app.navigateTo('my-bookings-page')"><i class="fas fa-ticket-alt"></i> My Bookings
+                        </li>
+                        <li onclick="app.navigateTo('booking-page')"><i class="fas fa-plus-circle"></i> New Booking</li>
+                        <li class="active" onclick="app.navigateTo('notifications-page')"><i class="fas fa-bell"></i>
+                            Notifications <span class="badge-count notifCountDisplay">0</span></li>
+                        <li onclick="app.navigateTo('complaints-page')"><i class="fas fa-exclamation-circle"></i>
+                            Complaint</li>
+                        <li class="adminTabDisplay" style="display:none;" onclick="app.navigateTo('admin-panel-page')">
+                            <i class="fas fa-user-shield"></i> Admin Panel <span class="adminBadgeDisplay"
+                                style="display:none; background:var(--danger); width:10px; height:10px; border-radius:50%; margin-left:10px; box-shadow:0 0 5px var(--danger);"></span>
+                        </li>
+                        <li onclick="app.openFeedbackModal()"><i class="fas fa-star"></i> Feedback</li>
+                        <li onclick="app.openAboutModal()"><i class="fas fa-info-circle"></i> About</li>
+                        <li onclick="app.logout()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+                    </ul>
+                </aside>
+                <div class="main-panel">
+                    <h2>Notifications</h2>
+                    <div id="notificationsList" class="bookings-list">
+                        <div class="empty-state">No new notifications.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPLAINTS PAGE -->
+        <section id="complaints-page" class="page">
+            <div class="container dashboard-container">
+                <aside class="sidebar">
+                    <div class="user-profile">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <h3 class="userNameDisplay">User</h3>
+                        <span class="badge userRoleBadgeDisplay">Student</span>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li onclick="app.navigateTo('my-bookings-page')"><i class="fas fa-ticket-alt"></i> My Bookings
+                        </li>
+                        <li onclick="app.navigateTo('booking-page')"><i class="fas fa-plus-circle"></i> New Booking</li>
+                        <li onclick="app.navigateTo('notifications-page')"><i class="fas fa-bell"></i> Notifications
+                            <span class="badge-count notifCountDisplay">0</span>
+                        </li>
+                        <li class="active" onclick="app.navigateTo('complaints-page')"><i
+                                class="fas fa-exclamation-circle"></i> Complaint</li>
+                        <li class="adminTabDisplay" style="display:none;" onclick="app.navigateTo('admin-panel-page')">
+                            <i class="fas fa-user-shield"></i> Admin Panel <span class="adminBadgeDisplay"
+                                style="display:none; background:var(--danger); width:10px; height:10px; border-radius:50%; margin-left:10px; box-shadow:0 0 5px var(--danger);"></span>
+                        </li>
+                        <li onclick="app.openFeedbackModal()"><i class="fas fa-star"></i> Feedback</li>
+                        <li onclick="app.openAboutModal()"><i class="fas fa-info-circle"></i> About</li>
+                        <li onclick="app.logout()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+                    </ul>
+                </aside>
+                <div class="main-panel">
+                    <h2>Submit a Complaint</h2>
+                    <form id="complaintForm"
+                        style="display: grid; grid-template-columns: 1fr; gap: 1.5rem; width: 100%; margin-top:1rem;">
+                        <div class="form-group">
+                            <label>Complaint Type</label>
+                            <select id="compType" required>
+                                <option value="">Select Type...</option>
+                                <option value="Accessibility Issues">Accessibility Issues</option>
+                                <option value="Booking Confirmation Not Received">Booking Confirmation Not Received
+                                </option>
+                                <option value="Court Furniture Issue">Court Furniture Issue</option>
+                                <option value="Court Slot Not Available">Court Slot Not Available</option>
+                                <option value="Data Security Concerns">Data Security Concerns</option>
+                                <option value="Incorrect Court Details">Incorrect Court Details</option>
+                                <option value="Notification Delay">Notification Delay</option>
+                                <option value="Other">Other</option>
+                                <option value="Payment Problems">Payment Problems</option>
+                                <option value="System Error">System Error</option>
+                                <option value="System Login Issues">System Login Issues</option>
+                                <option value="Unable to Modify/Cancel">Unable to Modify/Cancel</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" id="compSubject" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="compDesc" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Attachment (Optional)</label>
+                            <input type="file" id="compFile">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: auto; justify-self: start;">Submit
+                            Complaint</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section id="about-page" class="page">
+            <div class="hero" style="min-height: 50vh; display:flex; align-items:center; justify-content:center;">
+                <div class="hero-content">
+                    <h1>About <span class="highlight">UTHM E-Court</span></h1>
+                    <p>The Future of Campus Sports Management</p>
+                    <button class="btn btn-primary" onclick="app.navigateTo('landing')"><i
+                            class="fas fa-chevron-left"></i> Back to Home</button>
+                </div>
+            </div>
+
+            <div class="container" style="padding: 4rem 1rem;">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:3rem; align-items:center;">
+                    <div
+                        style="background: rgba(255,255,255,0.03); padding:2rem; border-radius:30px; border:1px solid rgba(255,255,255,0.1);">
+                        <i class="fas fa-university fa-4x" style="color:var(--neon-blue); margin-bottom:1.5rem;"></i>
+                        <h2 style="font-size:2rem; margin-bottom:1rem;">Our Mission</h2>
+                        <p style="color:var(--text-muted); line-height:1.8;">
+                            Universiti Tun Hussein Onn Malaysia (UTHM) strives to provide world-class facilities to its
+                            students and staff.
+                            The E-Court system is designed to streamline the booking process, ensuring fair usage
+                            through smart quotas and real-time availability tracking.
+                        </p>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 1rem; color: #fff; font-size: 1.5rem;">Contact Us</h3>
+                        <div class="contact-grid" style="display: grid; gap: 1rem;">
+                            <!-- WhatsApp -->
+                            <div class="contact-item"
+                                style="display: flex; align-items: center; gap: 1rem; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s ease;">
+                                <i class="fab fa-whatsapp fa-2x"
+                                    style="color: #25D366; filter: drop-shadow(0 0 5px rgba(37, 211, 102, 0.4));"></i>
+                                <div>
+                                    <div style="color: #cbd5e1; font-size: 0.9rem; margin-bottom: 3px;">WhatsApp Support
+                                    </div>
+                                    <a href="#"
+                                        style="color: white; font-weight: bold; display: block;">+607-4564842</a>
+                                    <a href="#"
+                                        style="color: white; font-weight: bold; display: block;">+607-4537696</a>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="contact-item"
+                                style="display: flex; align-items: center; gap: 1rem; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s ease;">
+                                <i class="fas fa-envelope fa-2x"
+                                    style="color: #EA4335; filter: drop-shadow(0 0 5px rgba(234, 67, 53, 0.4));"></i>
+                                <div>
+                                    <div style="color: #cbd5e1; font-size: 0.9rem; margin-bottom: 3px;">Email Us</div>
+                                    <a href="mailto:uthmecourt@uthm.edu.my"
+                                        style="color: white; font-weight: bold;">uthmecourt@uthm.edu.my</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:1.5rem;">
+                    <div class="feature-card" style="text-align:center;">
+                        <i class="fas fa-cloud-bolt fa-2x" style="color:#00ff9d; margin-bottom:1rem;"></i>
+                        <h3>Instant Access</h3>
+                    </div>
+                    <div class="feature-card" style="text-align:center;">
+                        <i class="fas fa-shield-alt fa-2x" style="color:#00f3ff; margin-bottom:1rem;"></i>
+                        <h3>Secure</h3>
+                    </div>
+                    <div class="feature-card" style="text-align:center;">
+                        <i class="fas fa-mobile-screen fa-2x" style="color:#ff00de; margin-bottom:1rem;"></i>
+                        <h3>Smart Booking</h3>
+                    </div>
+                    <div class="feature-card" style="text-align:center;">
+                        <i class="fas fa-user-clock fa-2x" style="color:#ffd700; margin-bottom:1rem;"></i>
+                        <h3>24/7</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <style="margin-top:4rem; text-align:center; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.1);">
+                <h3 style="margin-bottom:1rem;">Find Us</h3>
+                <p style="color:var(--text-muted);">Universiti Tun Hussein Onn Malaysia, 86400 Parit Raja, Batu
+                    Pahat, Johor.</p>
+                <p style="margin-top:2rem; font-size:0.9rem; opacity:0.6;">&copy; 2025 UTHM. Developed for
+                    Excellence.</p>
+            </div>
+           
+        </section>
+
+        <!-- ADMIN PANEL PAGE -->
+        <section id="admin-panel-page" class="page">
+            <div class="container dashboard-container">
+                <aside class="sidebar">
+                    <div class="user-profile">
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                        <h3 class="userNameDisplay">User</h3>
+                        <span class="badge userRoleBadgeDisplay">Student</span>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li onclick="app.navigateTo('my-bookings-page')"><i class="fas fa-ticket-alt"></i> My Bookings
+                        </li>
+                        <li onclick="app.navigateTo('booking-page')"><i class="fas fa-plus-circle"></i> New Booking</li>
+                        <li onclick="app.navigateTo('notifications-page')"><i class="fas fa-bell"></i> Notifications
+                            <span class="badge-count notifCountDisplay">0</span>
+                        </li>
+                        <li onclick="app.navigateTo('complaints-page')"><i class="fas fa-exclamation-circle"></i>
+                            Complaint</li>
+                        <li class="adminTabDisplay active" style="display:none;"
+                            onclick="app.navigateTo('admin-panel-page')"><i class="fas fa-user-shield"></i> Admin Panel
+                            <span class="adminBadgeDisplay"
+                                style="display:none; background:var(--danger); width:10px; height:10px; border-radius:50%; margin-left:10px; box-shadow:0 0 5px var(--danger);"></span>
+                        </li>
+                        <li onclick="app.openFeedbackModal()"><i class="fas fa-star"></i> Feedback</li>
+                        <li onclick="app.openAboutModal()"><i class="fas fa-info-circle"></i> About</li>
+                        <li onclick="app.logout()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+                    </ul>
+                </aside>
+                <div class="main-panel">
+                    <h2>Admin Dashboard</h2>
+                    <div
+                        style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; margin:1.5rem 0;">
+                        <div class="feature-card" style="padding:1.5rem; text-align:left;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h3 style="color:#ffcc00; text-shadow:0 0 10px rgba(255, 204, 0, 0.4);">Pending</h3>
+                                <i class="fas fa-clock fa-2x"
+                                    style="color:#ffcc00; filter:drop-shadow(0 0 10px rgba(255, 204, 0, 0.6));"></i>
+                            </div>
+                            <p id="pendingCount" style="font-size:2rem; font-weight:bold; color:var(--text-light);">0
+                            </p>
+                        </div>
+                        <div class="feature-card" style="padding:1.5rem; text-align:left;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h3 style="color:#00f3ff; text-shadow:0 0 10px rgba(0, 243, 255, 0.4);">Bookings</h3>
+                                <i class="fas fa-calendar-check fa-2x"
+                                    style="color:#00f3ff; filter:drop-shadow(0 0 10px rgba(0, 243, 255, 0.6));"></i>
+                            </div>
+                            <p id="totalBookingsCount"
+                                style="font-size:2rem; font-weight:bold; color:var(--text-light);">0</p>
+                        </div>
+
+                    </div>
+
+                    <h3>Booking Requests</h3>
+                    <div id="adminRequestsList" class="bookings-list" style="margin-bottom:2rem;"></div>
+
+                    <h3>Recent Complaints</h3>
+                    <div id="adminComplaintsList" class="bookings-list list-scroll-container"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast-container"></div>
+    <!-- Image Preview Modal -->
+    <div class="modal-overlay" id="imagePreviewModal" onclick="app.closeImageModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="app.closeImageModal()"
+                style="color:white; text-shadow:0 0 5px black; z-index:10;">&times;</span>
+            <img id="previewImage" src="" alt="Complaint Attachment">
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="feedbackModal">
+        <div class="modal">
+            <span class="modal-close" onclick="app.closeFeedbackModal()">&times;</span>
+            <h2>Rate Experience</h2>
+            <div class="star-rating" id="starRating" style="font-size:2rem; color:#ddd; cursor:pointer; margin:1rem 0;">
+                <i class="fas fa-star" data-rating="1"></i><i class="fas fa-star" data-rating="2"></i><i
+                    class="fas fa-star" data-rating="3"></i><i class="fas fa-star" data-rating="4"></i><i
+                    class="fas fa-star" data-rating="5"></i>
+            </div>
+            <textarea id="feedbackComment" rows="3" placeholder="Share your experience..."
+                style="width:100%; padding:10px; border:1px solid #ddd; border-radius:var(--radius);"></textarea>
+            <button class="btn btn-primary" onclick="app.submitFeedback()" style="margin-top:1rem;">Submit</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="helpModal">
+        <div class="modal" style="text-align: center; max-width: 600px;">
+            <span class="modal-close" onclick="app.closeHelpModal()">&times;</span>
+            <div style="margin-bottom: 2rem;">
+                <i class="fas fa-info-circle fa-3x"
+                    style="color: var(--neon-blue); margin-bottom: 1rem; text-shadow: 0 0 15px var(--neon-blue);"></i>
+                <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Booking Guidelines</h2>
+                <p style="color: var(--text-muted);">Please review the rules before booking.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <!-- Student Card -->
+                <div
+                    style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1);">
+                    <i class="fas fa-user-graduate fa-2x" style="color: #60a5fa; margin-bottom: 1rem;"></i>
+                    <h3 style="color: #60a5fa; margin-bottom: 0.5rem;">Students</h3>
+                    <div style="font-size: 0.9rem; color: #e2e8f0; line-height: 1.6;">
+                        <p style="margin-bottom: 5px;"><strong>Advance:</strong> Min 7 Days</p>
+                        <p><strong>Limit:</strong> Max 2 Bookings</p>
+                    </div>
+                </div>
+
+                <!-- Staff Card -->
+                <div
+                    style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1);">
+                    <i class="fas fa-chalkboard-teacher fa-2x" style="color: #f472b6; margin-bottom: 1rem;"></i>
+                    <h3 style="color: #f472b6; margin-bottom: 0.5rem;">Staff</h3>
+                    <div style="font-size: 0.9rem; color: #e2e8f0; line-height: 1.6;">
+                        <p style="margin-bottom: 5px;"><strong>Advance:</strong> Min 3 Days</p>
+                        <p><strong>Limit:</strong> Max 5 Bookings</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" onclick="app.closeHelpModal()"
+                style="font-size: 1.1rem; padding: 1rem;">
+                <i class="fas fa-check-circle"></i> I Understand
+            </button>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal-overlay" id="aboutModal">
+        <div class="modal"
+            style="text-align: center; max-width: 600px; background: rgba(10, 15, 30, 0.95); backdrop-filter: blur(15px); border: 1px solid rgba(0, 243, 255, 0.2);">
+            <span class="modal-close" onclick="app.closeAboutModal()">&times;</span>
+            <div style="margin-bottom: 2rem;">
+                <div
+                    style="width: 120px; height: 120px; background: transparent; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                    <img src="https://i.imgur.com/Xp3vitW.png"
+                        alt="Logo"
+                        style="width:100%; height:100%; object-fit:contain; filter: drop-shadow(0 0 10px rgba(0, 243, 255, 0.5));">
+                </div>
+                <h2
+                    style="font-size: 2.2rem; margin-bottom: 0.5rem; background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800;">
+                    UTHM E-Court</h2>
+                <p style="color: var(--text-muted); letter-spacing: 1px;">PREMIUM SPORTS BOOKING</p>
+            </div>
+
+            <p style="color: #e2e8f0; line-height: 1.6; margin-bottom: 2rem;">
+                Universiti Tun Hussein Onn Malaysia's official premium booking platform.
+                Experience seamless court reservations with real-time availability, clear quotas, and instant
+                confirmations.
+            </p>
+
+            <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; text-align: left;">
+                <div style="display: flex; align-items: center; gap: 10px; color: #cbd5e1;">
+                    <i class="fas fa-check-circle" style="color: var(--neon-green);"></i> Real-time Quotas
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; color: #cbd5e1;">
+                    <i class="fas fa-check-circle" style="color: var(--neon-green);"></i> Instant Notifications
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; color: #cbd5e1;">
+                    <i class="fas fa-check-circle" style="color: var(--neon-green);"></i> Mobile Responsive
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; color: #cbd5e1;">
+                    <i class="fas fa-check-circle" style="color: var(--neon-green);"></i> Secure & Fast
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;">
+                <p style="color: #64748b; font-size: 0.9rem;">&copy; 2025 UTHM. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+					
+					
+					
+
+</body>
+
+</html>
